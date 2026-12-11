@@ -91,8 +91,13 @@ body {
     align-items: center;
     gap: 30px;
 }
-
-.nav-menu a {
+.nav-menu a{
+     text-decoration: none;
+}
+ .nav-menu-buttom a i{
+    display: none ;
+   }
+.nav-menu a h1{
     padding: 8px 4px;
     text-decoration: none;
     font-size: 1.1rem;
@@ -103,7 +108,7 @@ body {
     transition: var(--transition--);
 }
 
-.nav-menu a::after {
+.nav-menu a h1::after {
     content: "";
     position: absolute;
     left: 0;
@@ -115,13 +120,13 @@ body {
     transition: var(--transition--);
 }
 
-.nav-menu a:hover,
-.nav-menu a.active {
+.nav-menu a h1:hover,
+.nav-menu a h1.active {
     color: var(--text-color02--);
 }
 
-.nav-menu a:hover::after,
-.nav-menu a.active::after {
+.nav-menu a h1:hover::after,
+.nav-menu a h1.active::after {
     width: 100%;
 }
 
@@ -828,32 +833,79 @@ body {
     }
 }
 
+/* Mobile bottom navigation is hidden on desktop by default. */
+.nav-menu-buttom {
+    display: none;
+}
+
 @media (max-width: 768px) {
-    .hamburger {
-        display: block;
+    .nav-full .nav-menu,
+    .nav-full .contact-btn,
+    .nav-full .hamburger {
+        display: none;
     }
-    .nav-menu {
-        position: absolute;
-        top: 80px;
+
+    .nav-menu-buttom {
+        display: flex;
+        position: fixed;
         left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 1100;
         width: 100%;
-        background-color: var(--navcolor--);
+        min-height: 68px;
+        padding: 8px max(12px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+        justify-content: space-around;
+        align-items: center;
+        gap: 4px;
+        background: rgba(255, 255, 255, 0.96);
+        border-top: 1px solid rgba(43, 42, 76, 0.10);
+        box-shadow: 0 -5px 22px rgba(43, 42, 76, 0.09);
+        backdrop-filter: blur(12px);
+    }
+
+    .nav-menu-buttom a {
+        display: flex;
+        flex: 1 1 0;
+        min-width: 0;
         flex-direction: column;
-        gap: 0;
-        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
-        max-height: 0;
-        overflow: hidden;
-        transition: max-height 0.35s ease;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        padding: 5px 2px;
+        color: var(--text-color03--);
+        text-decoration: none;
+        border-radius: 12px;
+        transition: var(--transition--);
     }
-    .nav-menu.open {
-        max-height: 360px;
-        padding: 15px 0;
+
+    .nav-menu-buttom a i {
+        display: block;
+        font-size: 1.15rem;
+        line-height: 1.2;
+        padding: 0;
+        background: transparent;
+        color: inherit;
     }
-    .nav-menu a {
-        width: 100%;
-        text-align: center;
-        padding: 14px 0;
+
+    .nav-menu-buttom a span {
+        display: block;
+        font-size: 0.68rem;
+        font-weight: 600;
+        line-height: 1.2;
+        white-space: nowrap;
     }
+
+    .nav-menu-buttom a:hover,
+    .nav-menu-buttom a.active {
+        color: var(--text-color02--);
+        background: rgba(111, 84, 237, 0.09);
+    }
+
+    body {
+        padding-bottom: calc(78px + env(safe-area-inset-bottom));
+    }
+
     .team-grid {
         grid-template-columns: repeat(2, 1fr);
     }
